@@ -169,7 +169,7 @@ export function Pos({ store, snap, branchId }: { store: PosStore; snap: Snapshot
 
 function AllergenHint({ item }: { item: MenuItem }) {
   const a = item.allergens;
-  if (a.status === "declared") return <span className="allergen warn">Contains: {a.allergens.join(", ") || "—"}{a.cross_contact.length ? ` · may contain ${a.cross_contact.join(", ")}` : ""}</span>;
+  if (a.status === "declared") return <span className="allergen warn">Contains: {a.allergens.map((x) => x.replace(/_/g, " ")).join(", ") || "—"}{a.cross_contact.length ? ` · may contain ${a.cross_contact.map((x) => x.replace(/_/g, " ")).join(", ")}` : ""}</span>;
   if (a.status === "not_declared") return <span className="allergen">No declared allergens</span>;
   return <span className="allergen">Allergens: unknown</span>;
 }
