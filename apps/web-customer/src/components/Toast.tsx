@@ -1,3 +1,4 @@
+import { Icon } from "@ros/ui";
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 
 type Kind = "ok" | "error" | "info";
@@ -23,7 +24,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {items.map((t) => (
           <div key={t.id} className={`toast ${t.kind}`} role={t.kind === "error" ? "alert" : "status"}>
             {t.text}
-            <button className="ghost icon" aria-label="Dismiss" onClick={() => setItems((l) => l.filter((x) => x.id !== t.id))}>✕</button>
+            <button className="ghost icon" aria-label="Dismiss" onClick={() => setItems((l) => l.filter((x) => x.id !== t.id))}><Icon name="close" size={18} /></button>
           </div>
         ))}
       </div>

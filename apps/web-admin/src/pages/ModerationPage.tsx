@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Banner, useAction, useLoad, useSession } from "@ros/ui";
+import { Icon, Banner, useAction, useLoad, useSession } from "@ros/ui";
 import { ConfirmDialog, DataState, short, StatusTag } from "../components";
 import { useMerchantNames } from "../hooks";
 import { isUuid, validateReason, validateResolution, type CaseStatus } from "../lib/moderation";
@@ -73,7 +73,7 @@ function Reviews() {
       <DataState loading={list.loading && !list.data} error={list.error} empty={list.data?.length === 0} emptyText="No flagged reviews." onRetry={() => void list.reload()}>
         <div className="admin-scroll"><table><thead><tr><th>Posted</th><th>Merchant</th><th>Rating</th><th>Review</th><th>Status</th><th /></tr></thead>
           <tbody>{list.data?.map((r) => (
-            <tr key={r.id}><td className="small">{new Date(r.created_at).toLocaleString()}</td><td>{label(r.merchant_id)}</td><td>{"★".repeat(r.rating)}{"☆".repeat(Math.max(0, 5 - r.rating))}</td>
+            <tr key={r.id}><td className="small">{new Date(r.created_at).toLocaleString()}</td><td>{label(r.merchant_id)}</td><td><span className="review-rating" role="img" aria-label={`${r.rating} out of 5 stars`}>{Array.from({ length: 5 }, (_, i) => <span key={i} className={i < r.rating ? "filled" : ""}><Icon name="star" size={16} /></span>)}</span></td>
               <td style={{ whiteSpace: "pre-wrap" }}>{r.body}</td><td><StatusTag status={r.status} /></td>
               <td className="right"><div className="row gap wrap" style={{ justifyContent: "flex-end" }}>
                 {r.status !== "hidden" && <button className="danger" onClick={() => setTarget({ r, action: "hide" })}>Hide</button>}

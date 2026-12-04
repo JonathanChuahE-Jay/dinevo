@@ -1,3 +1,4 @@
+import { Icon } from "@ros/ui";
 import { useEffect, useState, type FormEvent } from "react";
 import { getQ, retryAnon } from "../lib/api";
 import { distanceLabel, priceLabel } from "../lib/format";
@@ -33,7 +34,7 @@ export function RestaurantCard({ r }: { r: RestaurantSummary }) {
           {r.bookings_enabled && <Badge tone="blue">Bookings</Badge>}
         </div>
         {r.cuisines?.length > 0 && <div className="muted small">{r.cuisines.join(" · ")}</div>}
-        {r.matched_dish && <div className="small">🍽 Matches: <strong>{r.matched_dish}</strong></div>}
+        {r.matched_dish && <div className="small"><Icon name="utensils" size={15} /> Matches: <strong>{r.matched_dish}</strong></div>}
       </a>
     </li>
   );
@@ -111,7 +112,7 @@ export function DiscoverScreen({ initialQ }: { initialQ?: string }) {
             </label>
           </div>
           <div className="row gap wrap">
-            <button type="button" onClick={locate} disabled={geoBusy}>{geoBusy ? "Locating…" : geo ? "📍 Update my location" : "📍 Use my location"}</button>
+            <button type="button" onClick={locate} disabled={geoBusy}><Icon name="map-pin" size={17} />{geoBusy ? "Locating…" : geo ? "Update my location" : "Use my location"}</button>
             {geo && <button type="button" className="link" onClick={() => { setGeo(null); setRadius(0); }}>Clear location</button>}
           </div>
           {geoErr && <p className="err-text" role="alert">{geoErr}</p>}

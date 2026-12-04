@@ -24,6 +24,14 @@ describe("allergen display never says safe", () => {
     expect(v.tone).toBe("amber");
     expect(v.label.toLowerCase()).toContain("not confirmed");
   });
+  it("uses SVG icon names while retaining severity and fail-closed semantics", () => {
+    expect(verdictView("contains")).toMatchObject({ icon: "shield-alert", tone: "red", severity: 3 });
+    expect(verdictView("may_contain")).toMatchObject({ icon: "alert-triangle", tone: "orange", severity: 2 });
+    expect(verdictView("no_declared_allergen")).toMatchObject({ icon: "check", tone: "green", severity: 0 });
+    for (const input of ["unknown", "unexpected", null, undefined]) {
+      expect(verdictView(input)).toMatchObject({ icon: "circle-help", tone: "amber", severity: 1, verdict: "unknown" });
+    }
+  });
   it("no verdict wording uses the word safe", () => {
     for (const x of ["no_declared_allergen", "contains", "may_contain", "unknown", "garbage", undefined]) expect(verdictView(x).label.toLowerCase()).not.toMatch(/\bsafe\b/);
   });

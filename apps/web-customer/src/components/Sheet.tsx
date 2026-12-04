@@ -1,3 +1,4 @@
+import { Icon } from "@ros/ui";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
@@ -37,7 +38,7 @@ export function Sheet({ title, onClose, children, dismissable = true }: { title:
       <div className="sheet" role="dialog" aria-modal="true" aria-labelledby={titleId} ref={ref} tabIndex={-1}>
         <div className="sheet-head">
           <h2 id={titleId}>{title}</h2>
-          {dismissable && <button className="ghost icon" onClick={onClose} aria-label="Close">✕</button>}
+          {dismissable && <button className="ghost icon" onClick={onClose} aria-label="Close"><Icon name="close" size={20} /></button>}
         </div>
         <div className="sheet-body">{children}</div>
       </div>

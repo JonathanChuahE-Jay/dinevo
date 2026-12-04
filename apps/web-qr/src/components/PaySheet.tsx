@@ -1,3 +1,4 @@
+import { Icon } from "@ros/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatMoney } from "@ros/api-client";
 import type { GuestOrder, PayMethod } from "../lib/types";
@@ -96,7 +97,7 @@ export function PaySheet({ secret, order, currency, taxLabel, onClose, onOrder }
       <Totals order={order} taxLabel={taxLabel} currency={currency} showPaid />
 
       {paidInFull ? (
-        <p className="qr-paid-full" role="status">✓ Paid in full</p>
+        <p className="qr-paid-full" role="status"><Icon name="check" size={22} /> Paid in full</p>
       ) : (
         <>
           <fieldset className="qr-fieldset" disabled={busy}>
@@ -158,9 +159,9 @@ export function PaySheet({ secret, order, currency, taxLabel, onClose, onOrder }
                   <label className="qr-field">
                     <span>Split between how many people? ({MIN_WAYS}–{MAX_WAYS})</span>
                     <div className="qr-stepper" role="group" aria-label="Number of people">
-                      <button type="button" className="qr-icon-btn" onClick={() => setWays((w) => clampWays(w - 1))} disabled={ways <= MIN_WAYS} aria-label="Fewer people">−</button>
+                      <button type="button" className="qr-icon-btn" onClick={() => setWays((w) => clampWays(w - 1))} disabled={ways <= MIN_WAYS} aria-label="Fewer people"><Icon name="minus" size={20} /></button>
                       <output aria-live="polite">{ways}</output>
-                      <button type="button" className="qr-icon-btn" onClick={() => setWays((w) => clampWays(w + 1))} disabled={ways >= MAX_WAYS} aria-label="More people">+</button>
+                      <button type="button" className="qr-icon-btn" onClick={() => setWays((w) => clampWays(w + 1))} disabled={ways >= MAX_WAYS} aria-label="More people"><Icon name="plus" size={20} /></button>
                     </div>
                   </label>
                   <p className="qr-sub">About {f(equalPreview[equalPreview.length - 1])}{equalPreview[0] !== equalPreview[equalPreview.length - 1] ? ` to ${f(equalPreview[0])}` : ""} each.</p>
@@ -180,7 +181,7 @@ export function PaySheet({ secret, order, currency, taxLabel, onClose, onOrder }
                           <input inputMode="decimal" value={v} onChange={(e) => setCustom((c) => c.map((x, j) => (j === i ? e.target.value : x)))} aria-invalid={parsed[i] === null} />
                         </label>
                         {custom.length > MIN_WAYS ? (
-                          <button type="button" className="qr-icon-btn" onClick={() => setCustom((c) => c.filter((_, j) => j !== i))} aria-label={`Remove share ${i + 1}`}>✕</button>
+                          <button type="button" className="qr-icon-btn" onClick={() => setCustom((c) => c.filter((_, j) => j !== i))} aria-label={`Remove share ${i + 1}`}><Icon name="close" size={18} /></button>
                         ) : null}
                       </li>
                     ))}
@@ -190,7 +191,7 @@ export function PaySheet({ secret, order, currency, taxLabel, onClose, onOrder }
                     <button type="button" className="qr-btn" onClick={() => setCustom(equalShares(order.balance_cents, custom.length).map(centsToInput))}>Reset equally</button>
                   </div>
                   <p className={`qr-remaining ${remaining === 0 ? "ok" : "bad"}`} role="status" aria-live="polite">
-                    {remaining === 0 ? "All allocated ✓" : remaining > 0 ? `Remaining to allocate: ${f(remaining)}` : `Over by ${f(-remaining)}`}
+                    {remaining === 0 ? <>All allocated <Icon name="check" size={16} /></> : remaining > 0 ? `Remaining to allocate: ${f(remaining)}` : `Over by ${f(-remaining)}`}
                   </p>
                   {customProblem && remaining !== 0 ? <p className="qr-sub">{customProblem}</p> : null}
                   <button type="button" className="qr-btn primary" disabled={busy || !!customProblem} onClick={() => makeSplit({ mode: "custom", amounts_cents: parsed.map((x) => x ?? 0) })}>

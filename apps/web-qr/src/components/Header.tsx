@@ -1,3 +1,4 @@
+import { Icon } from "@ros/ui";
 import { useEffect, useState } from "react";
 import { CALL_COOLDOWN_MS, cooldownRemaining, loadLastCall, saveLastCall } from "../lib/storage";
 import { callStaff } from "../lib/guestApi";
@@ -36,7 +37,7 @@ export function Header({ restaurant, branch, table, token, secret, onNotice }: {
         <p className="qr-sub">{[branch, table].filter(Boolean).join(" · ")}</p>
       </div>
       <button type="button" className="qr-btn qr-call" onClick={call} disabled={busy || left > 0} aria-label={left > 0 ? `Staff called. You can call again in ${Math.ceil(left / 1000)} seconds` : "Call staff"}>
-        {busy ? "Calling…" : left > 0 ? `Called (${Math.ceil(left / 1000)}s)` : "🔔 Call staff"}
+        <Icon name="bell" size={18} />{busy ? "Calling…" : left > 0 ? `Called (${Math.ceil(left / 1000)}s)` : "Call staff"}
       </button>
     </header>
   );

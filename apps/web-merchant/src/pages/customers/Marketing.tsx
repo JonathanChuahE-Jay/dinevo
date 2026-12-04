@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { formatMoney } from "@ros/api-client";
-import { Banner, useSession } from "@ros/ui";
+import { Icon, Banner, useSession } from "@ros/ui";
 import { Card, Load, Page, Status, Tag, useApi, useSubmit } from "../../components/kit";
 import { AI_ERRORS, BRANDING_ERRORS, REVIEW_ERRORS } from "../../lib/errors";
 import { fmtDateTime } from "../../lib/format";
-import { CAMPAIGN_KINDS, CHANNELS, DIETARY, DIETARY_LABEL, HALAL, HALAL_LABEL, adjustPayload, brandingPayload, campaignPayload, campaignResultText, hidePayload, loyaltyPayload, loyaltyRatePerRm, locationPayload, profilePayload, replyPayload, stars, voucherPayload, voucherValueLabel, type CampaignForm, type LoyaltyForm, type VoucherForm } from "../../lib/payloads";
+import { CAMPAIGN_KINDS, CHANNELS, DIETARY, DIETARY_LABEL, HALAL, HALAL_LABEL, adjustPayload, brandingPayload, campaignPayload, campaignResultText, hidePayload, loyaltyPayload, loyaltyRatePerRm, locationPayload, profilePayload, replyPayload, voucherPayload, voucherValueLabel, type CampaignForm, type LoyaltyForm, type VoucherForm } from "../../lib/payloads";
 import { fail, ok } from "../../lib/result";
 
 /* ---------- Marketplace profile, location, branding, dietary tags ---------- */
@@ -226,7 +226,7 @@ function Reviews() {
       <Load q={sent}>{(d) => <p className="muted">Last 90 days: {d.count} reviews · average score {d.average_score?.toFixed?.(2)} · {d.breakdown?.positive ?? 0} positive, {d.breakdown?.neutral ?? 0} neutral, {d.breakdown?.negative ?? 0} negative{(d.top_themes ?? []).length ? ` · themes: ${d.top_themes.map((t: any) => `${t.theme} (${t.mentions})`).join(", ")}` : ""}</p>}</Load>
       <Status error={s.error} done={s.done} />
       <Load q={q} empty={<p className="muted">No reviews yet.</p>}>{(rows) => <div className="grid">{rows.map((r) => (
-        <div key={r.id} className="card grid"><div><span title={`${r.rating}/5`}>{stars(r.rating)}</span> {r.status === "hidden" && <Tag kind="err">hidden</Tag>}{r.flagged && <Tag kind="warn">flagged</Tag>} <span className="muted small">{fmtDateTime(r.created_at)}</span></div><div>{r.body}</div>
+        <div key={r.id} className="card grid"><div><span className="review-rating" role="img" aria-label={`${r.rating} out of 5 stars`}>{Array.from({ length: 5 }, (_, i) => <span key={i} className={i < r.rating ? "filled" : ""}><Icon name="star" size={16} /></span>)}</span> {r.status === "hidden" && <Tag kind="err">hidden</Tag>}{r.flagged && <Tag kind="warn">flagged</Tag>} <span className="muted small">{fmtDateTime(r.created_at)}</span></div><div>{r.body}</div>
           {r.reply ? <div className="muted">Your reply: {r.reply}</div> : <div className="row gap"><input style={{ flex: 1 }} placeholder="Reply publicly" value={reply[r.id] ?? ""} onChange={(e) => setReply({ ...reply, [r.id]: e.target.value })} /><button className="small" onClick={() => void s.submit(replyPayload(reply[r.id] ?? "", 1000), (p) => api.post(`/reviews/${r.id}/reply`, { reply: p }), "Reply posted.", () => void q.reload())}>Reply</button></div>}
           {r.flagged && r.status !== "hidden" && <button className="small" onClick={() => { const why = prompt("Why should this review be hidden?") ?? ""; void s.submit(hidePayload(why), (p) => api.post(`/reviews/${r.id}/hide`, p), "Hidden.", () => void q.reload()); }}>Hide (abusive)</button>}</div>))}</div>}</Load>
     </Card>

@@ -1,3 +1,4 @@
+import { Icon } from "@ros/ui";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
@@ -41,7 +42,7 @@ export function Modal({ title, onClose, children, footer }: { title: string; onC
       <div className="qr-sheet" role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} ref={ref}>
         <div className="qr-sheet-head">
           <h2 id={titleId}>{title}</h2>
-          <button type="button" className="qr-icon-btn" onClick={onClose} aria-label="Close">✕</button>
+          <button type="button" className="qr-icon-btn" onClick={onClose} aria-label="Close"><Icon name="close" size={20} /></button>
         </div>
         <div className="qr-sheet-body">{children}</div>
         {footer ? <div className="qr-sheet-foot">{footer}</div> : null}

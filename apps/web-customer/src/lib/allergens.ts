@@ -56,13 +56,13 @@ export function verdictView(v: unknown, matched: string[] = []): VerdictView {
   const list = matched.map(allergenLabel).join(", ");
   switch (verdict) {
     case "contains":
-      return { verdict, tone: "red", icon: "⛔", severity: 3, label: list ? `Contains ${list}` : "Contains one of your allergens" };
+      return { verdict, tone: "red", icon: "shield-alert", severity: 3, label: list ? `Contains ${list}` : "Contains one of your allergens" };
     case "may_contain":
-      return { verdict, tone: "orange", icon: "⚠", severity: 2, label: list ? `May contain ${list} (cross-contact)` : "May contain traces of your allergens" };
+      return { verdict, tone: "orange", icon: "alert-triangle", severity: 2, label: list ? `May contain ${list} (cross-contact)` : "May contain traces of your allergens" };
     case "no_declared_allergen":
-      return { verdict, tone: "green", icon: "✓", severity: 0, label: "Restaurant declares none of your allergens — always tell staff" };
+      return { verdict, tone: "green", icon: "check", severity: 0, label: "Restaurant declares none of your allergens — always tell staff" };
     default:
-      return { verdict: "unknown", tone: "amber", icon: "?", severity: 1, label: "Not confirmed by restaurant — ask staff" };
+      return { verdict: "unknown", tone: "amber", icon: "circle-help", severity: 1, label: "Not confirmed by restaurant — ask staff" };
   }
 }
 

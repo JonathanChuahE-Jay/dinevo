@@ -1,9 +1,9 @@
 .admin-shell { display: grid; grid-template-columns: 230px 1fr; min-height: 100%; }
-.admin-side { background: #111827; color: #e5e7eb; padding: 1rem .75rem; display: flex; flex-direction: column; gap: .25rem; position: sticky; top: 0; height: 100vh; overflow: auto; }
+.admin-side { background: #173e35; color: #e5e7eb; padding: 1rem .75rem; display: flex; flex-direction: column; gap: .25rem; position: sticky; top: 0; height: 100vh; overflow: auto; }
 .admin-side .brand { font-weight: 700; font-size: 1.05rem; padding: .25rem .5rem .75rem; color: #fff; }
 .admin-side button.nav { text-align: left; background: transparent; border: 1px solid transparent; color: #cbd5e1; border-radius: 8px; padding: .55rem .7rem; }
 .admin-side button.nav:hover:not(:disabled) { background: #1f2937; border-color: transparent; }
-.admin-side button.nav.active { background: #2563eb; color: #fff; font-weight: 600; }
+.admin-side button.nav.active { background: #d5ec83; color: #173e35; font-weight: 600; }
 .admin-main { min-width: 0; display: flex; flex-direction: column; }
 .admin-content { padding: 1rem; display: grid; gap: 1rem; align-content: start; }
 .admin-menu-btn { display: none; }
@@ -15,14 +15,32 @@
 .admin-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .75rem; align-items: end; }
 tfoot td { font-weight: 700; border-top: 2px solid var(--line); background: #f9fafb; }
 .drawer-back { position: fixed; inset: 0; background: rgba(15,23,42,.45); z-index: 40; display: flex; justify-content: flex-end; }
-.drawer { background: #fff; width: min(520px, 100%); height: 100%; overflow: auto; padding: 1rem; display: grid; gap: 1rem; align-content: start; }
+.drawer { background: #f6f4ec; color: var(--ink); width: min(520px, 100%); max-width: 100%; height: 100dvh; max-height: 100dvh; overflow: auto; padding: 1rem; border: 0; margin: 0 0 0 auto; }
+.drawer[open] { display: grid; gap: 1rem; align-content: start; }
+.drawer::backdrop { background: rgba(0,0,0,.4); }
+.review-rating { display: inline-flex; gap: .15rem; color: var(--muted); }
+.review-rating .filled { color: #80611a; }
+.review-rating .filled svg { fill: #d5ec83; }
+.workspace-skip { position: fixed; top: .5rem; left: .5rem; z-index: 100; padding: .75rem; background: #d5ec83; color: #173e35; transform: translateY(-180%); }
+.workspace-skip:focus { transform: none; }
+.admin-side button.nav { position: relative; isolation: isolate; display: flex; align-items: center; gap: .65rem; min-height: 44px; }
+.admin-side button.nav svg { flex-shrink: 0; }
+.admin-side button.nav::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(213,236,131,.12); border-radius: inherit; opacity: 0; transition: opacity 200ms cubic-bezier(.4,0,.2,1); }
+.admin-side button.nav:hover::before, .admin-side button.nav:focus-visible::before { opacity: 1; transition-duration: 120ms; transition-timing-function: cubic-bezier(.2,0,0,1); }
+.admin-side button.nav:hover:not(:disabled) { background: transparent; }
+.admin-side button.nav.active:hover:not(:disabled) { background: #d5ec83; }
+@media (prefers-reduced-motion: reduce) { .admin-side button.nav::before { transition-duration: 60ms; } }
 .drawer section { border-top: 1px solid var(--line); padding-top: .75rem; display: grid; gap: .5rem; }
 .tag.big { font-size: .9rem; padding: .25rem .7rem; }
 textarea.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; width: 100%; }
 
 @media (max-width: 800px) {
   .admin-shell { grid-template-columns: 1fr; }
-  .admin-side { position: fixed; inset: 0 auto 0 0; width: 250px; height: 100%; z-index: 30; transform: translateX(-100%); transition: transform .15s; }
-  .admin-side.open { transform: none; box-shadow: 0 0 0 100vmax rgba(15,23,42,.45); }
-  .admin-menu-btn { display: inline-block; }
+  .admin-side { display: none; position: static; width: 100%; height: auto; }
+  .admin-side.open { display: flex; }
+  .admin-menu-btn { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; }
+  .admin-cols { grid-template-columns: minmax(0, 1fr); }
+  .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-form { grid-template-columns: minmax(0, 1fr); }
+  .admin-content > *, .admin-content .card { min-width: 0; }
 }

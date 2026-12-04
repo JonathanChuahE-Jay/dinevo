@@ -1,3 +1,4 @@
+import { Icon } from "@ros/ui";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { formatMoney } from "@ros/api-client";
 import { getQ, retryAnon, api } from "../lib/api";
@@ -78,7 +79,7 @@ export function RestaurantScreen({ id }: { id: string }) {
   return (
     <div className="grid">
       <BackBar title={r.name} onBack={back}>
-        <button onClick={toggleFav} disabled={busy} aria-pressed={isFav} aria-label={isFav ? "Remove from favourites" : "Add to favourites"} className={`fav ${isFav ? "on" : ""}`}>{isFav ? "♥ Saved" : "♡ Save"}</button>
+        <button onClick={toggleFav} disabled={busy} aria-pressed={isFav} aria-label={isFav ? "Remove from favourites" : "Add to favourites"} className={`fav ${isFav ? "on" : ""}`}><Icon name="heart" size={18} />{isFav ? "Saved" : "Save"}</button>
       </BackBar>
       <div className="card grid">
         <div className="row gap wrap">
@@ -96,12 +97,12 @@ export function RestaurantScreen({ id }: { id: string }) {
       </div>
 
       <nav className="actions" aria-label="Restaurant actions">
-        {r.bookings_enabled && <button className="primary" onClick={() => go("book")}>📅 Book a table</button>}
-        <button onClick={() => go("queue")}>🚶 Join queue</button>
-        <button onClick={() => go("gift")}>🎁 Gift card</button>
-        <button onClick={() => go("plans")}>🔁 Subscriptions</button>
-        <button onClick={() => go("catering")}>🍽 Catering</button>
-        <button onClick={() => (user ? go("message") : void guard(async () => {}).then(() => go("message")).catch(() => {}))}>💬 Message</button>
+        {r.bookings_enabled && <button className="primary" onClick={() => go("book")}><Icon name="calendar" size={18} /> Book a table</button>}
+        <button onClick={() => go("queue")}><Icon name="users" size={18} /> Join queue</button>
+        <button onClick={() => go("gift")}><Icon name="gift" size={18} /> Gift card</button>
+        <button onClick={() => go("plans")}><Icon name="repeat" size={18} /> Subscriptions</button>
+        <button onClick={() => go("catering")}><Icon name="utensils" size={18} /> Catering</button>
+        <button onClick={() => (user ? go("message") : void guard(async () => {}).then(() => go("message")).catch(() => {}))}><Icon name="message" size={18} /> Message</button>
       </nav>
 
       {hours.length > 0 && (
@@ -176,7 +177,7 @@ function DishSheet({ dish, avoid, onClose }: { dish: DishView; avoid: string; on
               <p className="small"><strong>Restaurant declares:</strong> {d.allergens?.length ? d.allergens.map(allergenLabel).join(", ") : "no allergens"}</p>
               {d.cross_contact?.length > 0 && <p className="small"><strong>Cross-contact risk:</strong> {d.cross_contact.map(allergenLabel).join(", ")}</p>}
             </>
-            : <p className="small"><span className="verdict amber">? Not confirmed by restaurant — ask staff</span></p>}
+            : <p className="small"><span className="verdict amber"><Icon name="circle-help" size={15} /> Not confirmed by restaurant — ask staff</span></p>}
           <Disclaimer />
         </div>
       )}

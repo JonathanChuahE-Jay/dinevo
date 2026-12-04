@@ -13,12 +13,14 @@ import { MessagesScreen } from "./screens/Messages";
 import { MyEventsScreen } from "./screens/Catering";
 import { JobsScreen, MeScreen, OrdersScreen, PrivacyScreen, ReviewScreen } from "./screens/Account";
 
+import { Icon } from "@ros/ui";
+
 const TABS: { id: TabId; label: string; icon: string; go: () => void }[] = [
-  { id: "discover", label: "Discover", icon: "🔍", go: () => navigate({ name: "discover" }) },
-  { id: "foryou", label: "For you", icon: "✨", go: () => navigate({ name: "foryou" }) },
-  { id: "book", label: "Book", icon: "📅", go: () => navigate({ name: "reservations" }) },
-  { id: "wallet", label: "Wallet", icon: "👛", go: () => navigate({ name: "wallet", tab: "rewards" }) },
-  { id: "me", label: "Me", icon: "👤", go: () => navigate({ name: "me" }) },
+  { id: "discover", label: "Discover", icon: "search", go: () => navigate({ name: "discover" }) },
+  { id: "foryou", label: "For you", icon: "sparkles", go: () => navigate({ name: "foryou" }) },
+  { id: "book", label: "Book", icon: "calendar", go: () => navigate({ name: "reservations" }) },
+  { id: "wallet", label: "Wallet", icon: "wallet", go: () => navigate({ name: "wallet", tab: "rewards" }) },
+  { id: "me", label: "Me", icon: "user", go: () => navigate({ name: "me" }) },
 ];
 
 function Screen() {
@@ -55,7 +57,7 @@ export function App() {
           {!online && <div className="banner warn" role="status">You're offline. Some things won't load until you reconnect.</div>}
           <main className="content"><Screen /></main>
           <nav className="tabbar" aria-label="Main">
-            {TABS.map((t) => <button key={t.id} className={tab === t.id ? "on" : ""} aria-current={tab === t.id ? "page" : undefined} onClick={t.go}><span aria-hidden="true">{t.icon}</span><span>{t.label}</span></button>)}
+            {TABS.map((t) => <button key={t.id} className={tab === t.id ? "on" : ""} aria-current={tab === t.id ? "page" : undefined} onClick={t.go}><Icon name={t.icon} size={21} /><span>{t.label}</span></button>)}
           </nav>
         </div>
       </AuthProvider>

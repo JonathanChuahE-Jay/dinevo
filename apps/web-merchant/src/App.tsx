@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactElement } from "react";
-import { LoginScreen, SessionProvider, TopBar, createApi, useSession } from "@ros/ui";
+import { Icon, LoginScreen, SessionProvider, TopBar, createApi, useSession } from "@ros/ui";
 import { Setup } from "./pages/Setup";
 import { MenuPage } from "./pages/Menu";
 import { StaffPage } from "./pages/Staff";
@@ -24,6 +24,13 @@ export function App() {
 }
 
 type Page = { id: string; label: string; perm: string | string[]; el: () => ReactElement };
+const PAGE_ICONS: Record<string, string> = {
+  setup: "store", menu: "utensils", staff: "users", stock: "package", reports: "chart",
+  profile: "store", loyalty: "heart", campaigns: "bell", inbox: "message",
+  bookings: "calendar", insights: "chart", website: "globe", gift: "gift", subs: "repeat",
+  surplus: "leaf", catering: "utensils", jobs: "users", buy: "shopping-bag", billing: "credit-card",
+  einvoice: "receipt", integrations: "settings", audit: "shield-alert",
+};
 const GROUPS: { title: string; pages: Page[] }[] = [
   { title: "Restaurant", pages: [
     { id: "setup", label: "Branches & tax", perm: "branch.manage", el: () => <Setup /> },
@@ -70,12 +77,18 @@ function Portal() {
   const cur = flat.find((p) => p.id === page) ?? flat[0];
   return (
     <div className="layout">
+      <a className="workspace-skip" href="#merchant-content" onClick={(e) => { e.preventDefault(); document.getElementById("merchant-content")?.focus(); }}>Skip to content</a>
       <TopBar title="Merchant Portal" />
+      <label className="mobile-section">Workspace
+        <select aria-label="Workspace section" value={cur.id} onChange={(e) => { location.hash = e.target.value; setPage(e.target.value); }}>
+          {groups.map((g) => <optgroup key={g.title} label={g.title}>{g.pages.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</optgroup>)}
+        </select>
+      </label>
       <div className="body">
         <nav className="nav" aria-label="Sections">
-          {groups.map((g) => <div key={g.title} className="navgroup"><div className="navtitle">{g.title}</div>{g.pages.map((p) => <button key={p.id} className={cur.id === p.id ? "on" : ""} aria-current={cur.id === p.id ? "page" : undefined} onClick={() => { location.hash = p.id; setPage(p.id); }}>{p.label}</button>)}</div>)}
+          {groups.map((g) => <div key={g.title} className="navgroup"><div className="navtitle">{g.title}</div>{g.pages.map((p) => <button key={p.id} className={cur.id === p.id ? "on" : ""} aria-current={cur.id === p.id ? "page" : undefined} onClick={() => { location.hash = p.id; setPage(p.id); }}><Icon name={PAGE_ICONS[p.id] ?? "dashboard"} size={18} /><span>{p.label}</span></button>)}</div>)}
         </nav>
-        <main className="page" key={cur.id}>{cur.el()}</main>
+        <main id="merchant-content" tabIndex={-1} className="page" key={cur.id}>{cur.el()}</main>
       </div>
     </div>
   );

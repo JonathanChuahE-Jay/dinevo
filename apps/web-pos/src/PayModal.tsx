@@ -52,7 +52,7 @@ export function PayModal({ store, order, onClose }: { store: PosStore; order: Lo
         {!done && <>
           <div className="big-amount">{RM(balance)}</div>
           <div className="seg" role="group" aria-label="Payment method">
-            {METHODS.map((m) => <button key={m.id} className={method === m.id ? "on" : ""} onClick={() => setMethod(m.id)}>{m.label}</button>)}
+            {METHODS.map((m) => <button key={m.id} aria-pressed={method === m.id} className={method === m.id ? "on" : ""} onClick={() => setMethod(m.id)}>{m.label}</button>)}
           </div>
           {blocked && <Banner kind="warn">You are offline. Only cash can be taken until the connection is back.</Banner>}
           <label>Amount<input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} /></label>

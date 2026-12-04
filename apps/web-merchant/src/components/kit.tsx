@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Banner, useAction, useLoad } from "@ros/ui";
+import { Icon, Banner, useAction, useLoad } from "@ros/ui";
 import { moduleMissing, notIncludedMessage, explain } from "../lib/errors";
 import type { Result } from "../lib/result";
 
@@ -56,7 +56,8 @@ export function Status({ error, done }: { error?: string | null; done?: string }
 
 export function CopyBtn({ text, label = "Copy" }: { text: string; label?: string }) {
   const [ok, setOk] = useState(false);
-  return <button type="button" className="small" onClick={async () => { try { await navigator.clipboard.writeText(text); setOk(true); setTimeout(() => setOk(false), 1500); } catch { /* ignore */ } }}>{ok ? "Copied ✓" : label}</button>;
+  const [error, setError] = useState("");
+  return <><button type="button" className="small" onClick={async () => { setError(""); try { await navigator.clipboard.writeText(text); setOk(true); setTimeout(() => setOk(false), 1500); } catch { setError("Could not copy. Select the text and copy it manually."); } }}>{ok ? <><Icon name="check" size={16} /> Copied</> : label}</button>{error && <span role="status" className="err small">{error}</span>}</>;
 }
 
 /** Shown once: secrets (API keys, webhook secrets) are never retrievable again. */

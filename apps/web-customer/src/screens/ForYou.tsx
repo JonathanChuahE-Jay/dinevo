@@ -1,3 +1,4 @@
+import { Icon } from "@ros/ui";
 import { useState } from "react";
 import { formatMoney } from "@ros/api-client";
 import { api } from "../lib/api";
@@ -63,7 +64,7 @@ export function ForYouScreen() {
           </Field>
         </div>
         <div className="row gap wrap">
-          <button type="button" onClick={locate}>{geo ? "📍 Location set" : "📍 Use my location"}</button>
+          <button type="button" onClick={locate}><Icon name="map-pin" size={17} />{geo ? "Location set" : "Use my location"}</button>
           <span className="spacer" />
           <button className="primary" onClick={load} disabled={busy}>{busy ? "Finding…" : recs ? "Refresh" : "Get recommendations"}</button>
         </div>
@@ -89,7 +90,7 @@ export function ForYouScreen() {
 
       <Section title="Eating with friends?">
         <p className="muted small">Find restaurants where everyone in your group has something to eat.</p>
-        <button onClick={() => navigate({ name: "group" })}>👥 Group meal</button>
+        <button onClick={() => navigate({ name: "group" })}><Icon name="users" size={18} /> Group meal</button>
       </Section>
     </div>
   );

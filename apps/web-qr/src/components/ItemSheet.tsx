@@ -1,3 +1,4 @@
+import { Icon } from "@ros/ui";
 import { useMemo, useState } from "react";
 import { formatMoney, newId } from "@ros/api-client";
 import type { MenuItem, NewLine } from "../lib/types";
@@ -58,9 +59,9 @@ export function ItemSheet({ item, currency, placed, onClose, onAdd }: {
           {touched && problem ? <p className="qr-error" role="alert">{problem}</p> : null}
           <div className="qr-foot-row">
             <div className="qr-stepper" role="group" aria-label="Quantity">
-              <button type="button" className="qr-icon-btn" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="Decrease quantity">−</button>
+              <button type="button" className="qr-icon-btn" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="Decrease quantity"><Icon name="minus" size={20} /></button>
               <output aria-live="polite" aria-label={`Quantity ${qty}`}>{qty}</output>
-              <button type="button" className="qr-icon-btn" onClick={() => setQty((q) => Math.min(QTY_MAX, q + 1))} disabled={qty >= QTY_MAX} aria-label="Increase quantity">+</button>
+              <button type="button" className="qr-icon-btn" onClick={() => setQty((q) => Math.min(QTY_MAX, q + 1))} disabled={qty >= QTY_MAX} aria-label="Increase quantity"><Icon name="plus" size={20} /></button>
             </div>
             <button type="button" className="qr-btn primary qr-grow" onClick={add} disabled={busy}>
               {busy ? "Adding…" : placed ? `Add & send to kitchen · ${fmt(total)}` : `Add to order · ${fmt(total)}`}

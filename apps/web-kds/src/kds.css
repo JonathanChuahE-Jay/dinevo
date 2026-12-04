@@ -1,5 +1,13 @@
-body { background: #0f172a; color: #e2e8f0; }
-.kds .topbar { background: #111827; border-color: #1f2937; color: #e2e8f0; }
+body { background: #102d27; color: #f6f4ec; }
+.kds .empty { align-content: center; gap: 1rem; color: #d5ec83; }
+.kds .note svg { display: inline-block; vertical-align: middle; }
+.kds .topbar { flex-wrap: wrap; }
+.kds .topbar select { min-width: 0; max-width: 100%; }
+.kds .topbar label { min-height: 44px; }
+.kds .ticket { min-width: 0; }
+.kds .k-line > span, .kds .ticket-head > span { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .kds .board { overflow-x: hidden; } }
+.kds .topbar { background: #173e35; border-color: #1f2937; color: #e2e8f0; }
 .kds .topbar select, .kds .topbar button { background: #1f2937; color: #e2e8f0; border-color: #374151; }
 .kds-wrap { display: grid; grid-template-rows: auto 1fr; height: 100%; }
 .board { display: flex; gap: .75rem; padding: .75rem; overflow-x: auto; align-items: flex-start; }

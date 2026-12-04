@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Station, Ticket } from "@ros/api-client";
-import { Banner, LoginScreen, SessionProvider, TopBar, createApi, useInterval, useLiveEvents, useLoad, useSession } from "@ros/ui";
+import { Icon, Banner, LoginScreen, SessionProvider, TopBar, createApi, useInterval, useLiveEvents, useLoad, useSession } from "@ros/ui";
 
 const api = createApi("ros.kds.tokens");
 
@@ -50,7 +50,7 @@ function Board() {
         {err && <Banner kind="error">{err}</Banner>}
         {board.error && <Banner kind="warn">{board.error}</Banner>}
         <div className="board">
-          {board.data?.length === 0 && <div className="empty" style={{ width: "100%" }}>All caught up 🎉</div>}
+          {board.data?.length === 0 && <div className="empty" style={{ width: "100%" }}><Icon name="check-check" size={36} /><span>All caught up</span></div>}
           {board.data?.map((t) => {
             const secs = t.age_seconds + Math.floor((Date.now() - loadedAt) / 1000) + 0 * tick;
             const open = t.lines.filter((l) => l.status === "pending" || l.status === "preparing");
@@ -68,7 +68,7 @@ function Board() {
                     {l.status === "preparing" && <button className="go" onClick={() => act(() => api.setLineStatus(t.order_id, l.id, "ready"))}>Ready</button>}
                     {l.status === "ready" && <button onClick={() => act(() => api.setLineStatus(t.order_id, l.id, "preparing"))}>Recall</button>}
                     {l.modifiers?.length > 0 && <span className="mods">{l.modifiers.map((m) => m.name).join(" · ")}</span>}
-                    {l.note && <span className="note">⚠ {l.note}</span>}
+                    {l.note && <span className="note"><Icon name="alert-triangle" size={16} /> {l.note}</span>}
                   </div>
                 ))}
                 {open.length > 0 && (

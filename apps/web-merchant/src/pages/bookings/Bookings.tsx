@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { formatMoney, today } from "@ros/api-client";
-import { Banner, useSession } from "@ros/ui";
+import { Banner, Icon, useSession } from "@ros/ui";
 import { Card, Load, Page, Status, Tag, useApi, useSubmit } from "../../components/kit";
 import { addDays, fmtTime } from "../../lib/format";
 import { bookingSettingsPayload, manualBookingPayload, reservationActions, waitActions, walkInPayload, type BookingForm } from "../../lib/payloads";
@@ -50,7 +50,7 @@ function Day({ branchId }: { branchId: string }) {
   const s = useSubmit();
   const act = useSubmit();
   return (
-    <Card title="Reservations" actions={<><button className="small" onClick={() => setDate(addDays(date, -1))}>←</button><input type="date" value={date} onChange={(e) => setDate(e.target.value)} /><button className="small" onClick={() => setDate(addDays(date, 1))}>→</button></>}>
+    <Card title="Reservations" actions={<><button className="small" aria-label="Previous day" onClick={() => setDate(addDays(date, -1))}><Icon name="arrow-left" size={18} /></button><input type="date" value={date} onChange={(e) => setDate(e.target.value)} /><button className="small" aria-label="Next day" onClick={() => setDate(addDays(date, 1))}><Icon name="arrow-right" size={18} /></button></>}>
       <Load q={q} empty={<p className="muted">No reservations on this day.</p>}>{(rows) => <table><thead><tr><th>Time</th><th>Guest</th><th>Guests</th><th>Deposit</th><th>Status</th><th /></tr></thead><tbody>{rows.map((r) => (
         <tr key={r.id}><td><b>{fmtTime(r.starts_at)}</b></td><td>{r.guest_name}<div className="muted small">{r.guest_phone}{r.notes ? ` · ${r.notes}` : ""}</div></td><td>{r.party_size}</td>
           <td>{r.deposit_cents ? `${formatMoney(r.deposit_cents)} (${r.deposit_status})` : "—"}</td><td><Tag kind={r.status === "confirmed" ? "ok" : r.status === "cancelled" || r.status === "no_show" ? "err" : ""}>{r.status.replace("_", " ")}</Tag></td>

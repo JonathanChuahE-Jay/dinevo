@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { formatMoney, lineTotal, newId, priceOrder, configFromBranch, unitPrice, validateSelection, type CartLine, type MenuItem, type OrderType, type Table } from "@ros/api-client";
-import { Banner, Modal, TopBar, errMsg, useAction, useSession } from "@ros/ui";
+import { Icon, Banner, Modal, TopBar, errMsg, useAction, useSession } from "@ros/ui";
 import type { LocalOrder, PosStore, Snapshot } from "./store";
 import { PayModal } from "./PayModal";
 import { ShiftPanel, useShift } from "./Shift";
@@ -64,8 +64,8 @@ export function Pos({ store, snap, branchId }: { store: PosStore; snap: Snapshot
   return (
     <div className="pos">
       <TopBar title="POS">
-        <button onClick={() => setPanel("orders")}>Orders{openCount ? ` (${openCount})` : ""}</button>
-        {can("shift.manage") && <button onClick={() => setPanel("shift")}>{shift.current ? "Shift" : "Open shift"}</button>}
+        <button onClick={() => setPanel("orders")}><Icon name="receipt" size={18} /> Orders{openCount ? ` (${openCount})` : ""}</button>
+        {can("shift.manage") && <button onClick={() => setPanel("shift")}><Icon name="clock" size={18} /> {shift.current ? "Shift" : "Open shift"}</button>}
       </TopBar>
       <StatusBar snap={snap} store={store} />
       <div className="pos-main">
@@ -74,8 +74,8 @@ export function Pos({ store, snap, branchId }: { store: PosStore; snap: Snapshot
             <input placeholder="Search menu…" value={search} onChange={(e) => setSearch(e.target.value)} style={{ flex: 1, minWidth: 160 }} aria-label="Search menu" />
           </div>
           <div className="cats">
-            <button className={cat === "all" ? "on" : ""} onClick={() => setCat("all")}>All</button>
-            {menu?.categories.map((c) => <button key={c.id} className={cat === c.id ? "on" : ""} onClick={() => setCat(c.id)}>{c.name}</button>)}
+            <button aria-pressed={cat === "all"} className={cat === "all" ? "on" : ""} onClick={() => setCat("all")}>All</button>
+            {menu?.categories.map((c) => <button key={c.id} aria-pressed={cat === c.id} className={cat === c.id ? "on" : ""} onClick={() => setCat(c.id)}>{c.name}</button>)}
           </div>
           {!menu && <Banner kind="warn">No menu cached yet. Connect to the internet once to download it.</Banner>}
           <div className="items">
@@ -95,7 +95,7 @@ export function Pos({ store, snap, branchId }: { store: PosStore; snap: Snapshot
             <div className="row gap">
               <div className="seg" role="group" aria-label="Order type">
                 {(["takeaway", "dine_in", "pickup"] as OrderType[]).map((t) => (
-                  <button key={t} className={type === t ? "on" : ""} disabled={!!active} onClick={() => { setType(t); if (t !== "dine_in") setTable(null); }}>
+                  <button key={t} aria-pressed={type === t} className={type === t ? "on" : ""} disabled={!!active} onClick={() => { setType(t); if (t !== "dine_in") setTable(null); }}>
                     {t === "dine_in" ? "Dine-in" : t === "takeaway" ? "Takeaway" : "Pickup"}
                   </button>
                 ))}
@@ -114,7 +114,7 @@ export function Pos({ store, snap, branchId }: { store: PosStore; snap: Snapshot
                 <span><strong>{l.item.name}</strong>{l.item.variants.find((v) => v.id === l.variantId) ? ` (${l.item.variants.find((v) => v.id === l.variantId)!.name})` : ""}</span>
                 <span className="right">{RM(lineTotal(l))}</span>
                 <span className="sub row gap">
-                  <span className="qty"><button aria-label="Less" onClick={() => setQty(l.id, -1)}>−</button><b>{l.qty}</b><button aria-label="More" onClick={() => setQty(l.id, 1)}>+</button></span>
+                  <span className="qty"><button aria-label={`Decrease ${l.item.name} quantity`} onClick={() => setQty(l.id, -1)}><Icon name="minus" size={16} /></button><b>{l.qty}</b><button aria-label={`Increase ${l.item.name} quantity`} onClick={() => setQty(l.id, 1)}><Icon name="plus" size={16} /></button></span>
                   <span>{l.item.modifier_groups.flatMap((g) => g.modifiers).filter((m) => l.modifierIds.includes(m.id)).map((m) => m.name).join(", ")}</span>
                   {l.note && <em>“{l.note}”</em>}
                 </span>

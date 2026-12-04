@@ -1,5 +1,5 @@
 import { useEffect, useState, type ComponentType } from "react";
-import { LoginScreen, SessionProvider, TopBar, createApi, useSession } from "@ros/ui";
+import { Icon, LoginScreen, SessionProvider, TopBar, createApi, useSession } from "@ros/ui";
 import { MerchantsPage } from "./pages/MerchantsPage";
 import { BillingPage } from "./pages/BillingPage";
 import { ReconciliationPage } from "./pages/ReconciliationPage";
@@ -23,6 +23,8 @@ const SECTIONS = [
   { id: "audit", label: "Audit", Page: AuditPage },
   { id: "plans", label: "Plans", Page: PlansPage },
 ] as const satisfies readonly { id: string; label: string; Page: ComponentType }[];
+
+const SECTION_ICONS: Record<string, string> = { merchants: "store", billing: "credit-card", reconciliation: "receipt", rewards: "gift", vendors: "shopping-bag", moderation: "shield-alert", health: "chart", audit: "clipboard", plans: "book-open" };
 
 type SectionId = (typeof SECTIONS)[number]["id"];
 const fromHash = (): SectionId => SECTIONS.find((s) => s.id === location.hash.slice(1))?.id ?? "merchants";
@@ -51,17 +53,18 @@ function Admin() {
   const go = (id: SectionId) => { location.hash = id; setSection(id); setMenuOpen(false); };
   return (
     <div className="admin-shell">
-      <nav className={`admin-side ${menuOpen ? "open" : ""}`} aria-label="Sections">
+      <a className="workspace-skip" href="#admin-content" onClick={(e) => { e.preventDefault(); document.getElementById("admin-content")?.focus(); }}>Skip to content</a>
+      <nav id="admin-navigation" className={`admin-side ${menuOpen ? "open" : ""}`} aria-label="Sections">
         <div className="brand">Super Admin</div>
         {SECTIONS.map((s) => (
-          <button key={s.id} className={`nav ${s.id === section ? "active" : ""}`} aria-current={s.id === section ? "page" : undefined} onClick={() => go(s.id)}>{s.label}</button>
+          <button key={s.id} className={`nav ${s.id === section ? "active" : ""}`} aria-current={s.id === section ? "page" : undefined} onClick={() => go(s.id)}><Icon name={SECTION_ICONS[s.id]} size={18} /><span>{s.label}</span></button>
         ))}
       </nav>
       <div className="admin-main">
         <TopBar title={current.label}>
-          <button className="admin-menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={menuOpen}>☰ Menu</button>
+          <button className="admin-menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-label="Toggle menu" aria-controls="admin-navigation" aria-expanded={menuOpen}><Icon name={menuOpen ? "x" : "menu"} size={18} /> Menu</button>
         </TopBar>
-        <div className="admin-content"><Page /></div>
+        <main id="admin-content" tabIndex={-1} className="admin-content"><Page /></main>
       </div>
     </div>
   );

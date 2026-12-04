@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { Banner, Modal } from "@ros/ui";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Banner, Icon, Modal } from "@ros/ui";
 
 export const short = (id?: string | null) => (id ? id.slice(0, 8) : "—");
 
@@ -30,7 +30,7 @@ export function ConfirmDialog({ title, message, confirmLabel = "Confirm", danger
   const needsReason = !!reasonLabel;
   const blocked = busy || !!disabled || (needsReason && !reason.trim());
   return (
-    <Modal title={title} onClose={() => { if (!busy) onCancel(); }}>
+    <Modal title={title} closeDisabled={busy} onClose={onCancel}>
       <div>{message}</div>
       {needsReason && <label>{reasonLabel}<textarea rows={3} value={reason} onChange={(e) => setReason(e.target.value)} autoFocus /></label>}
       {error && <Banner kind="error">{error}</Banner>}
@@ -43,15 +43,23 @@ export function ConfirmDialog({ title, message, confirmLabel = "Confirm", danger
   );
 }
 
-/** Slide-in side panel. */
+/** Modal detail panel: native focus containment and Escape dismissal. */
 export function Drawer({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const dialog = ref.current;
+    dialog?.showModal();
+    return () => { dialog?.close(); if (trigger?.isConnected) trigger.focus(); };
+  }, []);
   return (
-    <div className="drawer-back" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <aside className="drawer" role="dialog" aria-label={title}>
-        <div className="modal-head"><h3>{title}</h3><button className="ghost" onClick={onClose} aria-label="Close">✕</button></div>
-        {children}
-      </aside>
-    </div>
+    <dialog ref={ref} className="drawer" aria-label={title} onMouseDown={(e) => {
+      const bounds = e.currentTarget.getBoundingClientRect();
+      if (e.target === e.currentTarget && (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom)) onClose();
+    }} onCancel={(e) => { e.preventDefault(); onClose(); }}>
+      <div className="modal-head"><h3>{title}</h3><button className="ghost" onClick={onClose} aria-label="Close"><Icon name="x" size={20} /></button></div>
+      {children}
+    </dialog>
   );
 }
 

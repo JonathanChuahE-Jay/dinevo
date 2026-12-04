@@ -1,3 +1,4 @@
+import { Icon } from "@ros/ui";
 import { useProfile } from "../lib/useProfile";
 import { ALLERGENS, DIET_TAGS, allergenLabel } from "../lib/allergens";
 import { toggleIn } from "../lib/profile";
@@ -22,10 +23,10 @@ export function ProfileScreen() {
       {(p.allergens.length > 0 || p.diet.length > 0) && <button className="link" onClick={() => update(() => ({ allergens: [], diet: [] }))}>Clear profile</button>}
       <div className="card grid">
         <strong>How allergen labels work</strong>
-        <span className="verdict green">✓ Restaurant declares none of your allergens — always tell staff</span>
-        <span className="verdict orange">⚠ May contain traces (cross-contact)</span>
-        <span className="verdict red">⛔ Contains your allergen</span>
-        <span className="verdict amber">? Not confirmed by restaurant — ask staff</span>
+        <span className="verdict green"><Icon name="check" size={15} /> Restaurant declares none of your allergens — always tell staff</span>
+        <span className="verdict orange"><Icon name="alert-triangle" size={15} /> May contain traces (cross-contact)</span>
+        <span className="verdict red"><Icon name="shield-alert" size={15} /> Contains your allergen</span>
+        <span className="verdict amber"><Icon name="circle-help" size={15} /> Not confirmed by restaurant — ask staff</span>
       </div>
       <Disclaimer />
     </div>

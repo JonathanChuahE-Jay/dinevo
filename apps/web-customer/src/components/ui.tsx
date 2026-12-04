@@ -1,3 +1,4 @@
+import { Icon } from "@ros/ui";
 import { useState, type ReactNode } from "react";
 import { FALLBACK_DISCLAIMER } from "../lib/allergens";
 import { useToast } from "./Toast";
@@ -31,14 +32,14 @@ export function QueryState({ loading, error, onRetry, label }: { loading: boolea
 }
 
 export function Disclaimer({ text }: { text?: string | null }) {
-  return <p className="disclaimer" role="note">ℹ {text || FALLBACK_DISCLAIMER}</p>;
+  return <p className="disclaimer" role="note"><Icon name="info" size={15} /> {text || FALLBACK_DISCLAIMER}</p>;
 }
 
 export function Stars({ value, size = "" }: { value: number; size?: string }) {
   const v = Math.max(0, Math.min(5, value));
   return (
     <span className={`stars ${size}`} role="img" aria-label={`${v.toFixed(1)} out of 5 stars`}>
-      {[1, 2, 3, 4, 5].map((i) => <span key={i} className={v >= i - 0.25 ? "on" : v >= i - 0.75 ? "half" : ""} aria-hidden="true">★</span>)}
+      {[1, 2, 3, 4, 5].map((i) => <span key={i} className={v >= i - 0.25 ? "on" : v >= i - 0.75 ? "half" : ""} aria-hidden="true"><Icon name="star" size={16} /></span>)}
     </span>
   );
 }
@@ -48,7 +49,7 @@ export function StarInput({ value, onChange, label = "Rating" }: { value: number
     <div role="radiogroup" aria-label={label} className="star-input">
       {[1, 2, 3, 4, 5].map((i) => (
         <button key={i} type="button" role="radio" aria-checked={value === i} aria-label={`${i} star${i > 1 ? "s" : ""}`}
-          className={`ghost star ${value >= i ? "on" : ""}`} onClick={() => onChange(i)}>★</button>
+          className={`ghost star ${value >= i ? "on" : ""}`} onClick={() => onChange(i)}><Icon name="star" size={24} /></button>
       ))}
     </div>
   );
@@ -65,7 +66,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
       toast.show("Copied");
     } catch { toast.error("Could not copy — select the text and copy it manually"); }
   }
-  return <button type="button" onClick={copy}>{done ? "Copied ✓" : label}</button>;
+  return <button type="button" onClick={copy}>{done ? <><Icon name="check" size={16} /> Copied</> : label}</button>;
 }
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
@@ -77,7 +78,7 @@ export function Chips({ items, onToggle, selected, label }: { items: readonly { 
     <div className="chips" role="group" aria-label={label}>
       {items.map((it) => {
         const on = selected.includes(it.code);
-        return <button key={it.code} type="button" className={`chip ${on ? "on" : ""}`} aria-pressed={on} onClick={() => onToggle(it.code)}>{on ? "✓ " : ""}{it.label}</button>;
+        return <button key={it.code} type="button" className={`chip ${on ? "on" : ""}`} aria-pressed={on} onClick={() => onToggle(it.code)}>{on && <Icon name="check" size={14} />}{it.label}</button>;
       })}
     </div>
   );
@@ -104,7 +105,7 @@ export function LoginPrompt({ onLogin, what }: { onLogin: () => void; what: stri
 export function BackBar({ title, onBack, children }: { title: string; onBack: () => void; children?: ReactNode }) {
   return (
     <div className="backbar">
-      <button className="ghost" onClick={onBack} aria-label="Back">←</button>
+      <button className="ghost" onClick={onBack} aria-label="Back"><Icon name="arrow-left" size={20} /></button>
       <h1>{title}</h1>
       <span className="spacer" />
       {children}
