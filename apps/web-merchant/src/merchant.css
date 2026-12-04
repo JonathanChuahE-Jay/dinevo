@@ -14,3 +14,11 @@
 .navgroup { display: grid; gap: .1rem; margin-bottom: .6rem; } .navtitle { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: .3rem .75rem; }
 .nav { overflow: auto; } .err { color: var(--err); } .small { font-size: .85rem; } .right { text-align: right; }
 button.small { min-height: 32px; padding: .2rem .6rem; }
+@media (max-width: 760px) {
+  .layout .body { grid-template-columns: 1fr; }
+  .layout .body > nav.nav { display: flex; flex-direction: row; overflow-x: auto; gap: .35rem; padding: .5rem .6rem; border-right: none; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 4; background: #fff; scrollbar-width: none; }
+  .layout .body > nav.nav .navgroup { display: contents; }
+  .layout .body > nav.nav .navtitle { display: none; }
+  .layout .body > nav.nav button { flex: 0 0 auto; white-space: nowrap; min-height: 38px; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+  .layout .body > nav.nav button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+}
