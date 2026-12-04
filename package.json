@@ -3,6 +3,7 @@
   "private": true,
   "packageManager": "pnpm@11.22.0",
   "scripts": {
+    "dev:landing": "pnpm --filter @ros/web-landing dev",
     "dev:merchant": "pnpm --filter @ros/web-merchant dev",
     "dev:pos": "pnpm --filter @ros/web-pos dev",
     "dev:kds": "pnpm --filter @ros/web-kds dev",
