@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -638,4 +639,31 @@ func TestListOrdersWithoutFilters(t *testing.T) {
 			t.Fatalf("list %q returned %d orders, want %d: %s", q, got, want, r.Raw)
 		}
 	}
+}
+
+// Regression: a platform admin has no restaurant membership. Login/me must return an empty LIST, not JSON null
+// (clients call .length on it; null crashed the Super Admin sign-in screen).
+func TestPlatformAdminLoginReturnsEmptyMembershipsNotNull(t *testing.T) {
+	e := newEnv(t)
+	adm := e.admin()
+	c := &client{e: e}
+	r := c.must("POST", "/auth/login", map[string]any{"email": "root@hq.test", "password": "password123"}, 200)
+	if _, ok := r.Body["memberships"].([]any); !ok {
+		t.Fatalf("memberships must be a JSON array, got %T: %s", r.Body["memberships"], r.Raw)
+	}
+	if !strings.Contains(string(r.Raw), `"memberships":[`) {
+		t.Fatalf("login JSON must contain an empty array, not null: %s", r.Raw)
+	}
+	// The HQ signup created a membership, so strip it to model a pure platform account.
+	_, _ = e.tu.Owner.Exec(t.Context(), `DELETE FROM memberships WHERE user_id=(SELECT id FROM users WHERE email='root@hq.test')`)
+	r = c.must("POST", "/auth/login", map[string]any{"email": "root@hq.test", "password": "password123"}, 200)
+	if strings.Contains(string(r.Raw), `"memberships":null`) || !strings.Contains(string(r.Raw), `"memberships":[]`) {
+		t.Fatalf("a user with no memberships must get [], got: %s", r.Raw)
+	}
+	tok := str(obj(r.Body, "tokens"), "access_token")
+	me := (&client{e: e, token: tok}).must("GET", "/auth/me", nil, 200)
+	if !strings.Contains(string(me.Raw), `"memberships":[]`) {
+		t.Fatalf("/auth/me must also return [], got: %s", me.Raw)
+	}
+	_ = adm
 }

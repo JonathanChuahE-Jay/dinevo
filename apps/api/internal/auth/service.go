@@ -259,7 +259,7 @@ func (s *Service) memberships(ctx context.Context, q interface {
 		return nil, err
 	}
 	defer rows.Close()
-	var out []Membership
+	out := []Membership{} // never nil: a nil slice serialises as JSON null and breaks clients that read .length
 	for rows.Next() {
 		var m Membership
 		if err := rows.Scan(&m.ID, &m.MerchantID, &m.MerchantName, &m.BranchID, &m.Role); err != nil {

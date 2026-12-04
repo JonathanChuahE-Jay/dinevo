@@ -57,7 +57,8 @@ export function LoginScreen({ api, title, pin, signup, onDone }: { api: Api; tit
         setMode("password");
       } else {
         const r = await api.login(f.email, f.password);
-        if (r.memberships.length > 1 && !r.active) await api.switchContext(r.memberships[0].id);
+        const ms = r.memberships ?? [];
+        if (ms.length > 1 && !r.active) await api.switchContext(ms[0].id);
         onDone();
       }
     });
@@ -109,10 +110,10 @@ export function TopBar({ title, children }: { title: string; children?: ReactNod
       {branches.length === 1 && <span className="muted">{branches[0].name}</span>}
       <span className="spacer" />
       {children}
-      {me && me.memberships.length > 1 && (
+      {me && (me.memberships ?? []).length > 1 && (
         <select value={me.active_membership_id ?? ""} aria-label="Switch role"
           onChange={async (e) => { await api.switchContext(e.target.value); await refreshMe(); location.reload(); }}>
-          {me.memberships.map((m) => <option key={m.id} value={m.id}>{m.merchant_name} · {m.role}</option>)}
+          {(me.memberships ?? []).map((m) => <option key={m.id} value={m.id}>{m.merchant_name} · {m.role}</option>)}
         </select>
       )}
       <span className="muted small">{me?.user.name} ({me?.role})</span>
