@@ -1,0 +1,12 @@
+{
+  "name": "@ros/e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "e2e": "playwright test",
+    "test": "echo 'e2e needs the running stack: pnpm --filter @ros/e2e e2e'"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}

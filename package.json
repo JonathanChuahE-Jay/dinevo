@@ -1,0 +1,30 @@
+{
+  "name": "restaurant-os",
+  "private": true,
+  "packageManager": "pnpm@11.22.0",
+  "scripts": {
+    "dev:merchant": "pnpm --filter @ros/web-merchant dev",
+    "dev:pos": "pnpm --filter @ros/web-pos dev",
+    "dev:kds": "pnpm --filter @ros/web-kds dev",
+    "dev:admin": "pnpm --filter @ros/web-admin dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "dev:qr": "pnpm --filter @ros/web-qr dev",
+    "dev:customer": "pnpm --filter @ros/web-customer dev"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vite": "^7.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "vitest": "^3.0.0",
+    "fake-indexeddb": "^6.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/node": "^22.0.0",
+    "jsdom": "^26.0.0"
+  }
+}

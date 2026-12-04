@@ -1,0 +1,28 @@
+.admin-shell { display: grid; grid-template-columns: 230px 1fr; min-height: 100%; }
+.admin-side { background: #111827; color: #e5e7eb; padding: 1rem .75rem; display: flex; flex-direction: column; gap: .25rem; position: sticky; top: 0; height: 100vh; overflow: auto; }
+.admin-side .brand { font-weight: 700; font-size: 1.05rem; padding: .25rem .5rem .75rem; color: #fff; }
+.admin-side button.nav { text-align: left; background: transparent; border: 1px solid transparent; color: #cbd5e1; border-radius: 8px; padding: .55rem .7rem; }
+.admin-side button.nav:hover:not(:disabled) { background: #1f2937; border-color: transparent; }
+.admin-side button.nav.active { background: #2563eb; color: #fff; font-weight: 600; }
+.admin-main { min-width: 0; display: flex; flex-direction: column; }
+.admin-content { padding: 1rem; display: grid; gap: 1rem; align-content: start; }
+.admin-menu-btn { display: none; }
+.admin-scroll { overflow-x: auto; }
+.admin-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .75rem; }
+.admin-stat { border: 1px solid var(--line); border-radius: 8px; padding: .6rem .75rem; }
+.admin-stat b { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.admin-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .75rem; align-items: end; }
+tfoot td { font-weight: 700; border-top: 2px solid var(--line); background: #f9fafb; }
+.drawer-back { position: fixed; inset: 0; background: rgba(15,23,42,.45); z-index: 40; display: flex; justify-content: flex-end; }
+.drawer { background: #fff; width: min(520px, 100%); height: 100%; overflow: auto; padding: 1rem; display: grid; gap: 1rem; align-content: start; }
+.drawer section { border-top: 1px solid var(--line); padding-top: .75rem; display: grid; gap: .5rem; }
+.tag.big { font-size: .9rem; padding: .25rem .7rem; }
+textarea.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; width: 100%; }
+
+@media (max-width: 800px) {
+  .admin-shell { grid-template-columns: 1fr; }
+  .admin-side { position: fixed; inset: 0 auto 0 0; width: 250px; height: 100%; z-index: 30; transform: translateX(-100%); transition: transform .15s; }
+  .admin-side.open { transform: none; box-shadow: 0 0 0 100vmax rgba(15,23,42,.45); }
+  .admin-menu-btn { display: inline-block; }
+}

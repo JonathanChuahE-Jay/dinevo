@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+*.log
+.embedded-pg/
+apps/api/bin/
+coverage/
+.turbo/
+e2e/test-results/
+e2e/playwright-report/
+.unipi/
+.unipi-workspace.json
+*.pem
+*.key
+.env.*
+!.env.example

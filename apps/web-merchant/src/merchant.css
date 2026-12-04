@@ -1,0 +1,16 @@
+.layout { display: grid; grid-template-rows: auto 1fr; height: 100%; }
+.body { display: grid; grid-template-columns: 200px 1fr; min-height: 0; }
+@media (max-width: 760px) { .body { grid-template-columns: 1fr; } .nav { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--line); } }
+.nav { display: flex; flex-direction: column; gap: .15rem; padding: .5rem; background: #fff; border-right: 1px solid var(--line); }
+.nav button { text-align: left; border: none; background: none; } .nav button.on { background: #eff6ff; color: var(--primary); font-weight: 600; }
+.page { overflow: auto; padding: 1rem; display: grid; gap: 1rem; align-content: start; }
+.form { display: flex; gap: .5rem; flex-wrap: wrap; align-items: end; }
+.form label { min-width: 140px; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; } .chips label { display: inline-flex; flex-direction: row; align-items: center; gap: .3rem; color: var(--ink); background: #f1f5f9; padding: .2rem .5rem; border-radius: 999px; font-size: .85rem; }
+.chips input { min-height: 0; }
+.stat { display: grid; gap: .1rem; } .stat b { font-size: 1.4rem; }
+.bars { display: grid; gap: .25rem; } .bar { background: #dbeafe; height: 1.2rem; border-radius: 4px; min-width: 2px; }
+
+.navgroup { display: grid; gap: .1rem; margin-bottom: .6rem; } .navtitle { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: .3rem .75rem; }
+.nav { overflow: auto; } .err { color: var(--err); } .small { font-size: .85rem; } .right { text-align: right; }
+button.small { min-height: 32px; padding: .2rem .6rem; }

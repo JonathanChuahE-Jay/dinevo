@@ -1,0 +1,9 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+const api = process.env.API_URL ?? "http://localhost:8080";
+export default defineConfig({
+  plugins: [react()],
+  server: { port: 5175, host: true, watch: { usePolling: !!process.env.CHOKIDAR_USEPOLLING || process.cwd().startsWith("/mnt/") }, proxy: { "/v1": { target: api, ws: true }, "/healthz": api } },
+  preview: { port: 5175 },
+});
