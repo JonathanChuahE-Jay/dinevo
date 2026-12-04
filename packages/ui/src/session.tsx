@@ -56,15 +56,16 @@ export function SessionProvider({ api, children, login }: { api: Api; children: 
 
   useEffect(() => { api.onAuthLost = () => { setMe(null); setAuthed(false); }; void refreshMe(); }, [api, refreshMe]);
 
+  const setBranchId = useCallback((id: string) => { localStorage.setItem("ros.branch", id); setBranch(id); }, []);
   const value = useMemo<Session>(() => ({
     api, me, loading, branchId,
     can: (p) => !!me && (me.permissions.includes("*") || me.permissions.includes(p)),
     refreshMe,
     logout: async () => { await api.logout(); localStorage.removeItem(meKey); setMe(null); setAuthed(false); },
-    setBranchId: (id) => { localStorage.setItem("ros.branch", id); setBranch(id); },
-  }), [api, me, loading, branchId, refreshMe]);
+    setBranchId,
+  }), [api, me, loading, branchId, refreshMe, setBranchId]);
 
-  if (loading) return <div className="center muted">Loading…</div>;
+  if (loading) return <div className="center muted" role="status" aria-label="Loading your workspace"><div className="login grid"><span>Loading your workspace…</span><div className="skeleton" /><div className="skeleton" /><div className="skeleton" /></div></div>;
   if (!authed) return <Ctx.Provider value={value}>{login}</Ctx.Provider>;
   if (!me) return <div className="center"><div className="card"><p>Cannot reach the server.</p><button onClick={() => void refreshMe()}>Retry</button></div></div>;
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

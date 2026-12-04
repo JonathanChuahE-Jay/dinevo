@@ -36,12 +36,13 @@ th { font-size: .8rem; color: var(--muted); font-weight: 600; } td.num, th.num {
 /* ===================== Design refresh: clean, modern, mobile-first =====================
    Applies to every app via @ros/ui/src/styles.css. Overrides earlier rules by coming last. */
 :root {
-  --bg: #f6f7fb; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --line: #e6e8ef;
-  --primary: #4f46e5; --primary-ink: #fff; --primary-soft: #eef2ff;
+  --bg: #f6f4ec; --card: #fffefa; --ink: #19372f; --muted: #62736b; --line: #dfe4d8;
+  --primary: #173e35; --primary-ink: #fff; --primary-soft: #e8efdc;
+  --accent: #d5ec83; --motion-ease: cubic-bezier(.16,1,.3,1);
   --ok: #16a34a; --warn: #d97706; --err: #dc2626;
   --radius: 14px; --radius-sm: 10px;
   --shadow-sm: 0 1px 2px rgba(15,23,42,.06); --shadow: 0 4px 16px rgba(15,23,42,.06), 0 1px 3px rgba(15,23,42,.05);
-  --ring: 0 0 0 3px rgba(79,70,229,.25);
+  --ring: 0 0 0 3px rgba(23,62,53,.22);
 }
 body { font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; color: var(--ink); background: var(--bg); }
 h1, h2, h3 { letter-spacing: -.01em; line-height: 1.25; font-weight: 700; }
@@ -61,7 +62,7 @@ button { border-radius: var(--radius-sm); border: 1px solid var(--line); backgro
 button:hover:not(:disabled) { border-color: #cbd2e1; background: #fafbff; }
 button:active:not(:disabled) { transform: translateY(1px); }
 button.primary { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 1px 2px rgba(79,70,229,.35); }
-button.primary:hover:not(:disabled) { background: #4338ca; border-color: #4338ca; }
+button.primary:hover:not(:disabled) { background: #245b49; border-color: #245b49; }
 button.danger { background: var(--err); border-color: var(--err); color: #fff; }
 button.ghost { background: transparent; border-color: transparent; }
 button.ghost:hover:not(:disabled) { background: #f1f3f9; }
@@ -100,3 +101,33 @@ table { display: table; } .card table { min-width: 520px; }
   .nav .navgroup { display: contents; } .nav .navtitle { display: none; } .nav button { white-space: nowrap; flex: 0 0 auto; }
 }
 @media (max-width: 420px) { h2 { font-size: 1.1rem; } .items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Shared Dinevo affordances and accessible dialog lifecycle. */
+* { scrollbar-width: thin; scrollbar-color: #b6c2b3 transparent; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #b6c2b3; border-radius: 8px; }
+button, a, [role=button], summary, label[for], select { cursor: pointer; }
+.dinevo-icon { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+button .dinevo-icon { margin-right: .2rem; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.card { background: var(--card); }
+.login-brand { display: flex; align-items: center; gap: .75rem; color: var(--primary); font-size: 1.5rem; font-weight: 750; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
+.login-eyebrow { display: block; font-size: .6rem; letter-spacing: .16em; color: var(--muted); }
+.center:has(.login) { background: radial-gradient(ellipse at top left, #e5edcc 0, transparent 55%), var(--bg); }
+.shared-modal-back { display: block; animation: dinevo-back-in 200ms ease both; }
+.shared-modal { color: #19372f; background: #fffefa; position: fixed; top: 50%; left: 50%; translate: -50% -50%; z-index: 51; animation: dinevo-modal-in 300ms var(--motion-ease) both; }
+.shared-modal[data-state=closed] { animation: dinevo-modal-out 200ms ease both; }
+.shared-modal-back[data-state=closed] { animation: dinevo-back-out 200ms ease both; }
+@keyframes dinevo-modal-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dinevo-modal-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(8px); } }
+@keyframes dinevo-back-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dinevo-back-out { from { opacity: 1; } to { opacity: 0; } }
+.skeleton { min-height: 1rem; border-radius: 6px; background: #e5e9de; animation: dinevo-back-in 700ms ease alternate infinite; }
+@media (max-width:760px) { .shared-modal { top: auto; bottom: 0; left: 0; translate: none; max-height: 92dvh; } }
+@media (prefers-reduced-motion: reduce) {
+ *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0ms !important; }
+ .shared-modal, .shared-modal-back { animation-duration: 120ms; }
+ @keyframes dinevo-modal-in { from { opacity: 0; } to { opacity: 1; } }
+ @keyframes dinevo-modal-out { from { opacity: 1; } to { opacity: 0; } }
+ .skeleton { animation: none; }
+}

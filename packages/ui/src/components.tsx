@@ -1,4 +1,6 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { Icon } from "./icons";
 import { ApiError, type Api } from "@ros/api-client";
 import { useSession } from "./session";
 
@@ -11,14 +13,28 @@ export function Banner({ kind = "info", children }: { kind?: "info" | "warn" | "
   return <div className={`banner ${kind}`} role={kind === "error" ? "alert" : "status"}>{children}</div>;
 }
 
-export function Modal({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
+export function Modal({ title, onClose, children, wide, closeDisabled = false }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean; closeDisabled?: boolean }) {
+  const [open, setOpen] = useState(true);
+  const trigger = useRef(document.activeElement as HTMLElement | null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
+  const close = () => {
+    if (!open || closeDisabled) return;
+    setOpen(false);
+    closeTimer.current = setTimeout(onClose, window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? 120 : 200);
+  };
   return (
-    <div className="modal-back" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={`modal ${wide ? "wide" : ""}`} role="dialog" aria-label={title}>
-        <div className="modal-head"><h3>{title}</h3><button className="ghost" onClick={onClose} aria-label="Close">✕</button></div>
-        {children}
-      </div>
-    </div>
+    <Dialog.Root open={open} onOpenChange={(next) => { if (!next) close(); }}>
+      <Dialog.Portal container={trigger.current?.closest("dialog") ?? document.body}>
+        <Dialog.Overlay className="modal-back shared-modal-back" />
+        <Dialog.Content className={`modal shared-modal ${wide ? "wide" : ""}`} aria-describedby={undefined} aria-modal="true"
+          onPointerDownOutside={(e) => e.preventDefault()}
+          onCloseAutoFocus={(e) => { e.preventDefault(); trigger.current?.focus(); }}>
+          <div className="modal-head"><Dialog.Title asChild><h3>{title}</h3></Dialog.Title><button type="button" className="ghost" disabled={closeDisabled} onClick={close} aria-label="Close"><Icon name="close" /></button></div>
+          {children}
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
 
@@ -66,6 +82,7 @@ export function LoginScreen({ api, title, pin, signup, onDone }: { api: Api; tit
   return (
     <div className="center">
       <form className="card login" onSubmit={submit}>
+        <div className="login-brand"><Icon name="utensils" size={28} /><span>Dinevo<span className="login-eyebrow">RESTAURANT OS</span></span></div>
         <h2>{title}</h2>
         {notice && <Banner kind="ok">{notice}</Banner>}
         {error && <Banner kind="error">{error}</Banner>}
@@ -97,11 +114,21 @@ export function LoginScreen({ api, title, pin, signup, onDone }: { api: Api; tit
 export function TopBar({ title, children }: { title: string; children?: ReactNode }) {
   const { me, api, logout, branchId, setBranchId, refreshMe } = useSession();
   const [branches, setBranches] = useState<{ id: string; name: string }[]>([]);
-  const [loaded, setLoaded] = useState(false);
-  if (!loaded && me?.merchant_id) { setLoaded(true); api.branches().then((b) => { setBranches(b); if (!branchId && b[0]) setBranchId(b[0].id); }).catch(() => {}); }
+  const [confirmLogout, setConfirmLogout] = useState(false);
+  const [logoutError, setLogoutError] = useState<string | null>(null);
+  const [loggingOut, setLoggingOut] = useState(false);
+  useEffect(() => {
+    let active = true;
+    if (me?.merchant_id) void api.branches().then((b) => {
+      if (!active) return;
+      setBranches(b ?? []);
+      if (!branchId && b?.[0]) setBranchId(b[0].id);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [api, me?.merchant_id, branchId, setBranchId]);
   return (
     <header className="topbar">
-      <strong>{title}</strong>
+      <Icon name="utensils" /><strong>{title}</strong><span className="muted small">v0.2.0</span>
       {branches.length > 1 && !me?.branch_id && (
         <select value={branchId ?? ""} onChange={(e) => setBranchId(e.target.value)} aria-label="Branch">
           {branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
@@ -117,7 +144,15 @@ export function TopBar({ title, children }: { title: string; children?: ReactNod
         </select>
       )}
       <span className="muted small">{me?.user.name} ({me?.role})</span>
-      <button className="ghost" onClick={() => void logout()}>Log out</button>
+      <button className="ghost" onClick={() => { setLogoutError(null); setConfirmLogout(true); }}><Icon name="log-out" size={16} /> Log out</button>
+      {confirmLogout && <Modal title="Log out of Dinevo?" closeDisabled={loggingOut} onClose={() => setConfirmLogout(false)}>
+        <p>You can sign back in to continue your work.</p>
+        {logoutError && <Banner kind="error">{logoutError}</Banner>}
+        <div className="row gap"><button type="button" disabled={loggingOut} onClick={() => setConfirmLogout(false)}>Stay signed in</button><button type="button" className="primary" disabled={loggingOut} onClick={async () => {
+          setLoggingOut(true);
+          try { await logout(); } catch (e) { setLogoutError(errMsg(e)); } finally { setLoggingOut(false); }
+        }}>{loggingOut ? "Logging out…" : "Confirm log out"}</button></div>
+      </Modal>}
     </header>
   );
 }
