@@ -30,3 +30,14 @@
 .opts label.opt input { min-height: 0; width: 1.1rem; height: 1.1rem; }
 .allergen { font-size: .75rem; color: var(--muted); }
 .allergen.warn { color: #92400e; }
+
+/* refresh */
+.status-bar { font-size: .82rem; } .item { border-radius: 14px; box-shadow: var(--shadow-sm); padding: .8rem; transition: transform .08s, box-shadow .15s; }
+.item:hover:not(:disabled) { box-shadow: var(--shadow); transform: translateY(-1px); } .item strong { font-size: .98rem; }
+.cats button { border-radius: 999px; } .cart { box-shadow: -4px 0 16px rgba(15,23,42,.04); } .totals .grand { font-size: 1.35rem; }
+@media (max-width: 860px) {
+  .pos { height: auto; min-height: 100%; }
+  .pos-main { grid-template-columns: 1fr; padding-bottom: 46vh; }
+  .cart { position: fixed; left: 0; right: 0; bottom: 0; max-height: 46vh; border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 24px rgba(15,23,42,.12); z-index: 10; background: #fff; }
+  .cart-head .row { flex-wrap: wrap; } .items { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+}

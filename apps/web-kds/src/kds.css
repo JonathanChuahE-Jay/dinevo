@@ -18,3 +18,5 @@ body { background: #0f172a; color: #e2e8f0; }
 .ticket-foot { padding: .5rem .75rem; display: flex; gap: .5rem; } .ticket-foot button { flex: 1; min-height: 44px; background: #16a34a; color: #fff; border-color: #16a34a; font-weight: 700; }
 .empty { display: grid; place-items: center; height: 60vh; color: #64748b; font-size: 1.4rem; }
 .kds .banner { margin: .5rem .75rem 0; }
+.ticket { border-radius: 14px; } .board { scroll-snap-type: x mandatory; } .ticket { scroll-snap-align: start; }
+@media (max-width: 640px) { .board { flex-direction: column; align-items: stretch; } .ticket { flex: 1 1 auto; } }
